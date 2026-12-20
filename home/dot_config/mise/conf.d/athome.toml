@@ -160,6 +160,7 @@ just       = "latest"          # command runner
 "github:jdx/usage" = "latest"   # usage — CLI-spec engine powering mise's dynamic shell completion (e.g. `mise run <tab>` task names); ubi-pinned, see the note below
 task       = "latest"          # go-task (binary `task`)
 "github:ivaaaan/smug" = "latest"  # tmux session manager — drives the cockpit bootstrap (not in registry). github backend (ubi was deprecated in mise 2026.4.0 → github:owner/repo).
+"github:Gu1llaum-3/sshm" = "latest"  # sshm: TUI for the hosts in ~/.ssh/config (search, connect, add, edit). Not in the registry → github backend. Edits your own ssh config with a backup; athome ships no config for it.
 
 # ── HTTP / containers / k8s / CI ─────────────────────────────────────────────
 xh         = "latest"   # HTTPie-like client
