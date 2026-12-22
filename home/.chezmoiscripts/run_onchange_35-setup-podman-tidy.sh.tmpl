@@ -1,0 +1,13 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# Load the daily podman cleanup. Re-runs when the plist changes.
+# plist hash: {{ include "Library/LaunchAgents/com.local.podman-tidy.plist" | sha256sum }}
+set -euo pipefail
+if [ -n "${ATHOME_CI:-}" ]; then echo "ATHOME_CI: skipping headless setup ($(basename "$0"))"; exit 0; fi
+plist="$HOME/Library/LaunchAgents/com.local.podman-tidy.plist"
+if [[ -f "$plist" ]]; then
+  launchctl unload "$plist" 2>/dev/null || true
+  launchctl load -w "$plist"
+  echo "==> podman-tidy scheduled daily (macOS)"
+fi
+{{ end -}}
