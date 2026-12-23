@@ -1,0 +1,16 @@
+#!/bin/sh
+# podman-tidy — clear what podman never clears by itself. Run daily by the
+# com.local.podman-tidy LaunchAgent (macOS).
+#   images:     keep only the latest version of each; a rebuild leaves the old
+#               one untagged (<none>), and those go
+#   containers: stopped for longer than 7 days
+#   volumes:    no container uses them and older than 14 days, unless labeled
+#               keep=true (podman volume create --label keep=true …)
+# Running containers and the images and volumes they use are never touched.
+command -v podman >/dev/null 2>&1 || exit 0
+# Machine down: skip rather than start a VM just to clean it.
+podman info >/dev/null 2>&1 || exit 0
+
+podman image prune -f
+podman container prune -f --filter "until=${PODMAN_TIDY_CONTAINERS:-168h}"
+podman volume prune -f --filter "until=${PODMAN_TIDY_VOLUMES:-336h}" --filter 'label!=keep=true'
